@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Management</title>
-    <link rel="stylesheet" href="/styles.css?v=20261207-2">
+    <link rel="stylesheet" href="/styles.css?v=ui-reference-1">
 </head>
 <body>
 <div class="app-shell">
     <header class="topbar">
         <a class="brand" href="/">
             <span>
-                <img class="brand-logo" src="/growfin-logo.svg" alt="Growfin">
+                <strong class="brand-wordmark">Growfin</strong>
                 <small>Task management workspace</small>
             </span>
         </a>
@@ -28,28 +28,42 @@
                 <h1>Manage your work clearly.</h1>
                 <p class="subtitle">Create users, assign tasks, and keep every workflow moving.</p>
             </div>
-            <button class="button button-secondary" id="refresh-all" type="button">↻ Refresh data</button>
+            <button class="button button-secondary refresh-button" id="refresh-all" type="button">
+                <span class="button-icon" aria-hidden="true">&#x21bb;</span> Refresh data
+            </button>
         </section>
 
         <div id="alert" class="alert" role="alert" hidden></div>
 
         <section class="stat-grid" aria-label="Workspace summary">
             <article class="stat-card">
+                <span class="stat-icon stat-icon-users" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 19c.4-3 2.1-5 5.5-5s5.1 2 5.5 5"></path><circle cx="17" cy="9" r="2.25"></circle><path d="M16 14.5c2.6.2 4.1 1.7 4.5 4.5"></path></svg>
+                </span>
                 <span class="stat-label">Users</span>
                 <strong id="user-count">0</strong>
                 <span class="stat-hint">People in workspace</span>
             </article>
             <article class="stat-card accent-blue">
+                <span class="stat-icon stat-icon-tasks" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path></svg>
+                </span>
                 <span class="stat-label">Total tasks</span>
                 <strong id="task-count">0</strong>
                 <span class="stat-hint">Across all users</span>
             </article>
             <article class="stat-card accent-amber">
+                <span class="stat-icon stat-icon-progress" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path><path d="M12 2v2M22 12h-2"></path></svg>
+                </span>
                 <span class="stat-label">In progress</span>
                 <strong id="progress-count">0</strong>
                 <span class="stat-hint">Currently being worked on</span>
             </article>
             <article class="stat-card accent-green">
+                <span class="stat-icon stat-icon-completed" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>
+                </span>
                 <span class="stat-label">Completed</span>
                 <strong id="completed-count">0</strong>
                 <span class="stat-hint">Finished tasks</span>
@@ -57,8 +71,8 @@
         </section>
 
         <nav class="tabs" aria-label="Management sections">
-            <button class="tab active" data-view="tasks-view" type="button">Tasks</button>
-            <button class="tab" data-view="users-view" type="button">Users</button>
+            <button class="tab active" data-view="tasks-view" type="button"><span class="tab-icon" aria-hidden="true">&#x2637;</span> Tasks</button>
+            <button class="tab" data-view="users-view" type="button"><span class="tab-icon" aria-hidden="true">&#x263A;</span> Users</button>
         </nav>
 
         <section id="tasks-view" class="view active-view">
@@ -77,7 +91,7 @@
                             <h3 id="task-form-title">Create task</h3>
                             <p id="task-form-note">Add a new piece of work to the workspace.</p>
                         </div>
-                        <span class="panel-icon">＋</span>
+                        <span class="panel-icon panel-icon-create" aria-hidden="true">+</span>
                     </div>
                     <form id="task-form">
                         <label for="task-title">Title</label>
@@ -201,7 +215,7 @@
                             <h3 id="user-form-title">Create user</h3>
                             <p>Add someone to assign work to.</p>
                         </div>
-                        <span class="panel-icon">◎</span>
+                        <span class="panel-icon panel-icon-user" aria-hidden="true">&#x263A;</span>
                     </div>
                     <form id="user-form">
                         <label for="user-name">Name</label>
@@ -256,7 +270,7 @@
         </section>
     </main>
 
-    <footer class="footer">TaskFlow · Spring Boot workspace</footer>
+    <footer class="footer">Growfin &middot; Spring Boot workspace</footer>
 </div>
 <script src="/app.js?v=20261207-3"></script>
 </body>
