@@ -1,0 +1,17 @@
+# Maven build output
+target/
+
+# IntelliJ IDEA project files
+.idea/
+*.iml
+
+# Local environment and secrets
+.env
+.env.*
+application-local.properties
+application-local.yml
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
