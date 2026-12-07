@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 90" role="img" aria-labelledby="title desc">
+    <title id="title">Growfin</title>
+    <desc id="desc">Growfin wordmark with a teal growth mark</desc>
+    <g fill="#12c8c3">
+        <path d="M94 42C104 16 130 4 163 1c-9 14-19 27-37 35-13 6-23 7-32 6Z"/>
+        <path d="M155 2c-3 10 3 20 16 30-12-5-22-10-27-18-3-5 2-9 11-12Z"/>
+    </g>
+    <text x="0" y="78" fill="#1823b8" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" letter-spacing="-2.8">Growfin</text>
+</svg>

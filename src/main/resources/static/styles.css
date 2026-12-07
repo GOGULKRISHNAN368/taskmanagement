@@ -41,13 +41,8 @@ button { cursor: pointer; }
 }
 
 .brand { display: flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; }
-.brand strong { display: block; font-size: 17px; letter-spacing: -.02em; }
+.brand-logo { display: block; width: 112px; height: auto; }
 .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
-.brand-mark {
-    width: 36px; height: 36px; display: grid; place-items: center;
-    color: #fff; background: var(--primary); border-radius: 11px;
-    font-size: 21px; font-weight: 700; box-shadow: 0 7px 15px rgba(56, 87, 214, .25);
-}
 .topbar-status { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 12px; }
 .status-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 4px var(--green-soft); }
 
