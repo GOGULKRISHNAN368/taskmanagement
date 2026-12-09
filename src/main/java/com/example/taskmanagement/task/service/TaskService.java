@@ -1,28 +1,27 @@
 package com.example.taskmanagement.task.service;
 
-import com.example.taskmanagement.task.model.Task;
-import com.example.taskmanagement.task.model.TaskStatus;
-import com.example.taskmanagement.task.model.TaskPriority;
-
-import com.example.taskmanagement.task.dto.request.CreateTaskRequest;
-import com.example.taskmanagement.task.dto.request.UpdateTaskRequest;
-import com.example.taskmanagement.task.dto.request.UpdateTaskStatusRequest;
-import com.example.taskmanagement.task.dto.request.UpdateTaskPriorityRequest;
-import com.example.taskmanagement.task.dto.response.TaskResponse;
-
-import com.example.taskmanagement.task.mapper.TaskMapper;
-import com.example.taskmanagement.task.repository.TaskRepository;
-import com.example.taskmanagement.task.exception.TaskNotFoundException;
-
-import com.example.taskmanagement.user.model.User;
-import com.example.taskmanagement.user.service.UserService;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import com.example.taskmanagement.task.dto.request.CreateTaskRequest;
+import com.example.taskmanagement.task.dto.request.UpdateTaskPriorityRequest;
+import com.example.taskmanagement.task.dto.request.UpdateTaskRequest;
+import com.example.taskmanagement.task.dto.request.UpdateTaskStatusRequest;
+import com.example.taskmanagement.task.dto.response.TaskResponse;
+import com.example.taskmanagement.task.exception.DuplicateTaskException;
+import com.example.taskmanagement.task.exception.InvalidDueDateException;
+import com.example.taskmanagement.task.exception.TaskNotFoundException;
+import com.example.taskmanagement.task.mapper.TaskMapper;
+import com.example.taskmanagement.task.model.Task;
+import com.example.taskmanagement.task.model.TaskPriority;
+import com.example.taskmanagement.task.model.TaskStatus;
+import com.example.taskmanagement.task.repository.TaskRepository;
+import com.example.taskmanagement.user.model.User;
+import com.example.taskmanagement.user.service.UserService;
 
 @Service
 @Transactional(readOnly = true)
@@ -50,9 +49,20 @@ public class TaskService {
             CreateTaskRequest request
     ) {
 
+        validateDueDate(request.dueDate());
+
         // Verify user exists
         User user =
                 userService.findUserEntity(request.userId());
+
+        if (taskRepository.existsByUser_IdAndTitle(
+                request.userId(), request.title()
+        )) {
+
+            throw new DuplicateTaskException(
+                    request.title(), request.userId()
+            );
+        }
 
         // Convert DTO to Entity
         Task task = taskMapper.toEntity(request, user);
@@ -71,6 +81,7 @@ public class TaskService {
 
         return convertToResponseList(tasks);
     }
+
 
     // Get tasks scheduled for a specific day
     public List<TaskResponse> getTasksByDueDate(LocalDate dueDate) {
@@ -108,6 +119,17 @@ public class TaskService {
     ) {
 
         Task task = findTaskEntity(id);
+
+        validateDueDate(request.dueDate());
+
+        if (taskRepository.existsByUser_IdAndTitleAndIdNot(
+                task.getUser().getId(), request.title(), id
+        )) {
+
+            throw new DuplicateTaskException(
+                    request.title(), task.getUser().getId()
+            );
+        }
 
         // Update existing task
         taskMapper.updateEntity(request, task);
@@ -207,6 +229,13 @@ public class TaskService {
                 .orElseThrow(
                     () -> new TaskNotFoundException(id)
                 );
+    }
+
+    private void validateDueDate(LocalDate dueDate) {
+
+        if (dueDate != null && dueDate.isBefore(LocalDate.now())) {
+            throw new InvalidDueDateException();
+        }
     }
 
     // Reusable method to convert Entity List into DTO List

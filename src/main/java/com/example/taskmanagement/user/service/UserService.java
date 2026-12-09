@@ -8,9 +8,11 @@ import com.example.taskmanagement.user.dto.response.UserResponse;
 
 import com.example.taskmanagement.user.mapper.UserMapper;
 import com.example.taskmanagement.user.repository.UserRepository;
+import com.example.taskmanagement.task.repository.TaskRepository;
 
 import com.example.taskmanagement.user.exception.UserNotFoundException;
 import com.example.taskmanagement.user.exception.UserAlreadyExistsException;
+import com.example.taskmanagement.user.exception.UserHasTasksException;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,17 +26,20 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final TaskRepository taskRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
 
     // Constructor Dependency Injection
     public UserService(
             UserRepository userRepository,
+            TaskRepository taskRepository,
             UserMapper userMapper,
             PasswordEncoder passwordEncoder
     ) {
 
         this.userRepository = userRepository;
+        this.taskRepository = taskRepository;
         this.userMapper = userMapper;
         this.passwordEncoder = passwordEncoder;
     }
@@ -122,6 +127,10 @@ public class UserService {
     public void deleteUser(Long id) {
 
         User user = findUserEntity(id);
+
+        if (taskRepository.existsByUser_Id(id)) {
+            throw new UserHasTasksException(id);
+        }
 
         userRepository.delete(user);
 
