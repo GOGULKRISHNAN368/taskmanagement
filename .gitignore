@@ -15,3 +15,7 @@ application-local.yml
 .DS_Store
 Thumbs.db
 *.swp
+
+# Postman local workspace state
+.postman/
+postman/
